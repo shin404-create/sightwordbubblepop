@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Bubble Pop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(to bottom, #2b2f77, #1a1d4f);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* MAIN CONTAINER */
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    z-index: 2;
+}
+
+/* BIG TITLE */
+.title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+/* HIGH CONTRAST SUBTITLE */
+.subtitle {
+    font-size: 18px;
+    color: #ffe082;
+    margin-bottom: 30px;
+}
+
+/* BUTTON GROUP */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* BUTTONS */
+.btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    color: white;
+    transition: 0.2s;
+}
+
+/* JOIN BUTTON */
+.join {
+    background: #ff4f87;
+}
+
+/* TEACHER BUTTON */
+.teacher {
+    background: #4da3ff;
+}
+
+/* HOVER */
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 25px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* BUBBLES */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.35;
+    animation: float 10s infinite ease-in;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .title {
+        font-size: 36px;
+    }
+
+    .btn {
+        font-size: 18px;
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">🫧 Word Bubble Pop!</div>
+
+    <div class="subtitle">
+        ⭐ Listen • Think • Pop the right bubble!
+    </div>
+
+    <div class="button-group">
+        <a href="joingame.html" class="btn join">🎮 Join Game</a>
+        <a href="teacherdashboard.html" class="btn teacher">🧑‍🏫 Teacher Panel</a>
+    </div>
+
+    <div class="footer">
+        🔒 Privacy Policy<br>
+        Designed for Grade 3 Learners
+    </div>
+</div>
+
+<!-- FLOATING BUBBLES -->
+<script>
+const colors = ["#ff9800", "#4caf50", "#03a9f4", "#e91e63", "#ffc107"];
+
+for (let i = 0; i < 25; i++) {
+    let bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+
+    let size = Math.random() * 80 + 50;
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+    bubble.style.left = Math.random() * 100 + "vw";
+    bubble.style.bottom = "-100px";
+    bubble.style.background = colors[Math.floor(Math.random() * colors.length)];
+    bubble.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+    document.body.appendChild(bubble);
+}
+</script>
+
+</body>
+</html>
